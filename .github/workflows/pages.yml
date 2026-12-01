@@ -1,0 +1,46 @@
+name: Publish catalog to Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      use_snapshot:
+        description: Use the checked-in snapshot instead of downloading current data
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/configure-pages@v5
+      - name: Build and validate
+        env:
+          USE_SNAPSHOT: ${{ inputs.use_snapshot }}
+        run: |
+          if [ "$USE_SNAPSHOT" = "true" ]; then
+            node scripts/build.mjs --snapshot
+          else
+            node scripts/build.mjs --live
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
