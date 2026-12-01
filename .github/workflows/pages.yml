@@ -1,6 +1,10 @@
 name: Publish catalog to Pages
 
 on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 2 * * *'
   workflow_dispatch:
     inputs:
       use_snapshot:

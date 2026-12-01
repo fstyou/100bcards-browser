@@ -10,6 +10,6 @@
 
 ## 发布与数据
 
-在仓库的 Settings → Pages 将发布来源设为 GitHub Actions。手动更新可在 Actions → Publish catalog to Pages → Run workflow 执行。勾选快照选项即可重新部署随仓库保存的基准数据。
+在仓库的 Settings → Pages 将发布来源设为 GitHub Actions。推送 main 会重新发布，定时更新安排在每天 10:17（北京时间）。手动更新可在 Actions → Publish catalog to Pages → Run workflow 执行。勾选快照选项即可重新部署随仓库保存的基准数据。
 
 构建时仅解析官网公开页面的人物与天赋字段。六项峰值和卡面总分取自已核对的快照，按人物编号及生卒信息匹配。解析或校验失败时本次工作流停止，原有 Pages 部署继续提供服务。
